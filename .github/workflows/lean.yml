@@ -35,9 +35,11 @@ jobs:
           test: "false"
           lint: "false"
           use-mathlib-cache: "true"
-      - name: Build the DefinesZ transcription and the axiom probe
+      - name: Elaborate the DefinesZ transcription and the axiom probe
         working-directory: lean
-        run: lake build Statement AxCheck
+        run: |
+          lake env lean Statement.lean
+          lake env lean AxCheck.lean
 
   numeric-checks:
     name: Numeric floor and audit checks
