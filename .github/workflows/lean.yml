@@ -1,0 +1,54 @@
+name: Lean proof
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean-statement:
+    name: Lean statement + certifiability analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - name: Check out the research shelf
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      # lean/lakefile.toml requires Mathlib by a sibling path
+      # (../staircase-port/.lake/packages/mathlib). Materialize that path at the
+      # campaign's exact Mathlib pin so the package builds standalone.
+      - name: Materialize the sibling Mathlib path dependency at the campaign pin
+        run: |
+          mkdir -p staircase-port/.lake/packages
+          git init -q staircase-port/.lake/packages/mathlib
+          git -C staircase-port/.lake/packages/mathlib fetch --depth 1 origin d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C staircase-port/.lake/packages/mathlib checkout -q FETCH_HEAD
+      - name: Build the Lean development
+        uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6 # v1
+        with:
+          lake-package-directory: lean
+          build: "true"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+      - name: Build the DefinesZ transcription and the axiom probe
+        working-directory: lean
+        run: lake build Statement AxCheck
+
+  numeric-checks:
+    name: Numeric floor and audit checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the research shelf
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: k=2 floor numeric checks
+        run: python3 k2/hilbert_check.py
+      - name: Independent numeric audit (344 closed-form matches)
+        run: python3 audit-k2/audit_numeric.py
+      # polynomial/F_eval.py is not run: its selftest imports an `assemble`
+      # module that is not vendored in this shelf (verified locally).
