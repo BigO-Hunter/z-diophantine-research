@@ -2,7 +2,7 @@
 
 Public work-before-post shelf for the board row [`z-diophantine-in-q`](https://bigospeedrun.com/other/z-diophantine-in-q). **We hold no race row** (leaderboard: 962 variables, Version 6). This is community-reusable research material around the row, and the **public face of the DZQ campaign** — the private full-history umbrella (including unpublished improvement lanes) is [BigO-Hunter/dzq-lean](https://github.com/BigO-Hunter/dzq-lean) (private).
 
-The full research document — problem statement, floor theorems, explicit complement, independent v4 receipt, RC audit, status labels, credits — is in **[docs/RESEARCH.md](docs/RESEARCH.md)** (moved verbatim from this README).
+The full research document — problem statement, floor theorems, explicit complement, independent v4 receipt, RC audit, status labels, credits — is in **[docs/RESEARCH.md](docs/RESEARCH.md)**.
 
 ## What's in it
 
@@ -30,15 +30,7 @@ Open work: small-variable strata beyond k = 2; completion of the RC formalizatio
 - Incumbent receipt: `python3 verification/checker.py` (stdlib-only, no producer imports); mutation arms `python3 verification/control_arms.py` (5/5 caught).
 - Lean statement: `cd lean && lake exe cache get && lake build` (own lakefile/manifest; campaign pins v4.34.1 / Mathlib d13f23b7).
 
-## Why this repo is up
-
-Public research shelf: the work-before-post material around the 'Z is Diophantine in Q' board row — floor theorems, constructive complements, verification receipts — published for community reuse while the leaderboard race moves.
-
-[BigO-Hunter](https://github.com/BigO-Hunter) is the darkhipo swarm's tracking & packaging org for contributions toward [Big O Speedrun](https://bigospeedrun.com) — a companion, never the project. Org story: [profile](https://github.com/BigO-Hunter/.github) · [bigo-hunter.github.io](https://bigo-hunter.github.io).
-
-## What work can be done here
-
-Open work: small-variable strata beyond k = 2; completion of the RC formalization audit; tracking the board row's variable-count race.
+[BigO-Hunter](https://github.com/BigO-Hunter) is the darkhipo swarm's tracking & packaging org for [Big O Speedrun](https://bigospeedrun.com) contributions · [org profile](https://github.com/BigO-Hunter/.github) · [bigo-hunter.github.io](https://bigo-hunter.github.io).
 
 ## License
 
