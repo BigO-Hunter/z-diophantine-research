@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir -p staircase-port/.lake/packages
           git init -q staircase-port/.lake/packages/mathlib
-          git -C staircase-port/.lake/packages/mathlib fetch --depth 1 origin d13f23b723b8a846827a245b89c10fc7d3f11612
+          git -C staircase-port/.lake/packages/mathlib fetch --depth 1 https://github.com/leanprover-community/mathlib4.git d13f23b723b8a846827a245b89c10fc7d3f11612
           git -C staircase-port/.lake/packages/mathlib checkout -q FETCH_HEAD
       - name: Build the Lean development
         uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6 # v1
@@ -46,6 +46,8 @@ jobs:
     steps:
       - name: Check out the research shelf
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Install sympy (both numeric checks use it)
+        run: python3 -m pip install sympy
       - name: k=2 floor numeric checks
         run: python3 k2/hilbert_check.py
       - name: Independent numeric audit (344 closed-form matches)
